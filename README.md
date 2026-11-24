@@ -68,6 +68,7 @@ This repository contains the data, scripts, and pre-generated figures for:
     │   ├── gene_coverage_census.R           which datasets measure which genes
     │   ├── softimpute_lambda_selection.R, softimpute_lambda_table.R
     │   ├── imputepca_ncp_selection.R
+    │   ├── gsva_pathway_scores.R            per-sample pathway scores (GSVA) by input matrix
     │   └── table_platform_coverage.R        Table 6
     ├── figures/              fig_*.R (one per article figure) and _common.R
     └── verify/               verify_article_claims.R, verify_holdout_claims.R,
@@ -219,6 +220,7 @@ Rscript scripts/validation/imputed_cells_influence.R
 
 # Subsampling with softImpute fitted again on every subsample
 Rscript scripts/validation/subsample_reimpute.R --n_iter=30
+Rscript scripts/analysis/gsva_pathway_scores.R --config=config/main.yaml
 ```
 
 The routes, by their names in the tables of `data/pipeline/routes/`:
@@ -249,6 +251,7 @@ that contain both trimesters, with trimester as covariate.
 | `routes/partB_dissection_by_two_group_dataset.csv` | Holdout calls of dissection on genes with GSE100051 masked, split by whether GSE9984 (the other dataset with both trimesters) still measures the gene | `routes_holdout_by_two_group_dataset.R` |
 | `imputed_influence/imputed_influence.csv` | Per imputer or seed and stratum: agreement of corrected measured cells, log fold changes and DEG calls with the softImpute run | `imputed_cells_influence.R` |
 | `validation/subsample_reimpute.tsv`, `subsample_reimpute_summary.csv` | Retention of the full DEG list with the reused and the re-imputed matrix | `subsample_reimpute.R` |
+| `gsva/gsva_by_matrix.csv`, `gsva_go_bp_trimester.csv`, `gsva_summary.csv` | Per-sample pathway scores (GSVA) on the completed matrix, the dissection matrix and the uncorrected matrix; trimester test of the scores; agreement with the enrichment result | `gsva_pathway_scores.R` |
 
 The corrected matrices of the routes and of the seed runs (`*.rds`) are regenerable and
 not committed.

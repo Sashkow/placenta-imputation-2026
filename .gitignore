@@ -22,3 +22,4 @@ data/pipeline/holdout/*/archive/
 # regenerable corrected matrices of the route comparison and the seed runs
 data/pipeline/routes/corrected_*.rds
 data/pipeline/imputed_influence/seeds/*.rds
+data/pipeline/gsva/gsva_scores_completed.rds

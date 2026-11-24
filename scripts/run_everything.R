@@ -152,7 +152,9 @@ routes_stages <- list(
   stage("routes:imputed_influence", "routes", "data/pipeline/imputed_influence/imputed_influence.csv",
         function() run_r("scripts/validation/imputed_cells_influence.R")),
   stage("routes:subsample_reimpute", "routes", "data/pipeline/validation/subsample_reimpute_summary.csv",
-        function() run_r("scripts/validation/subsample_reimpute.R", "--n_iter=30"))
+        function() run_r("scripts/validation/subsample_reimpute.R", "--n_iter=30"),
+  stage("routes:gsva", "routes", "data/pipeline/gsva/gsva_summary.csv",
+        function() run_r("scripts/analysis/gsva_pathway_scores.R", "--config=config/main.yaml")))
 )
 
 ## subsampling stability for the three non-primary ComBat covariate variants

@@ -1,5 +1,5 @@
 %% Extended results (full version of the supplementary analyses)
-%% Generated from the long supplement; the short supplement cites sections E1--E12.
+%% Generated from the long supplement; the short supplement cites sections E1--E13.
 %% Companion to: Filling the gaps: matrix completion imputation
 %% for broader gene coverage in cross-dataset full-merge
 %% expression analysis
@@ -49,7 +49,7 @@
 \noindent This document holds the full tables, figures and protocols
 behind the article and its Supplementary Materials, which report
 one table and at most one figure per analysis and cite the
-sections below as E1--E12. Section titles that mention the main
+sections below as E1--E13. Section titles that mention the main
 text refer to the long version of the article.
 
 \section*{What this document answers}
@@ -117,6 +117,12 @@ text refer to the long version of the article.
 \textbf{E12} & \textbf{Is the subsampling test optimistic because the imputed
   matrix is reused?} Imputation repeated on every subsample.
   \emph{Reached from} Results, \emph{Subsampling validation}. \\
+\addlinespace
+\textbf{E13} & \textbf{What does a complete matrix allow that a matrix with
+  gaps does not?} Per-sample pathway scores (GSVA) on the completed
+  matrix, on the matrix of the dissection route and on the
+  uncorrected matrix. \emph{Reached from} Discussion and Results,
+  \emph{Functional enrichment}. \\
 \bottomrule
 \end{tabularx}
 
@@ -1760,6 +1766,70 @@ overstates the stability of the list at small sizes.
 %% -----------------------------------------------------------------
 %% References (only those cited in supplement)
 %% -----------------------------------------------------------------
+%% -----------------------------------------------------------------
+\section{Per-sample pathway scores on a complete matrix and on matrices with gaps}
+\label{sec:supp-gsva}
+%% -----------------------------------------------------------------
+
+Imputation is not needed for the list of differentially expressed
+genes, which the dissection route reproduces
+(Section~\ref{sec:supp-routes}). What it adds is one complete matrix
+on one scale. Gene set variation analysis (GSVA 2.2.1, Gaussian
+kernel) shows the difference. GSVA scores every sample for every
+gene set. It was run for the 4{,}982 GO Biological Process terms with
+15--500 tested genes on three matrices of the same 17{,}531 genes and
+117 samples (Table~\ref{tab:supp-gsva}); on the two matrices with
+gaps, missing values were discarded (\texttt{use = "na.rm"}; with the
+default setting the scores on these matrices are unrelated to those
+of the completed matrix).
+
+\begin{table}[htbp]
+\centering
+\caption{Per-sample pathway scores (GSVA) by input matrix. ``Scored
+  in every sample'': terms with a score for all 117 samples. $R^2$:
+  median share of the variance of a term's scores explained by
+  dataset or by trimester, over the terms scored in every sample.
+  ``Correlation'': median correlation of a term's scores with those
+  from the completed matrix.}
+\label{tab:supp-gsva}
+\begin{tabular}{lrrrrr}
+\toprule
+Matrix & Cells & Scored in & $R^2$ & $R^2$ & Correlation \\
+ & missing & every sample & dataset & trimester & \\
+\midrule
+Completed (imputation, reference-batch ComBat) & 0\%    & 4{,}982 & 0.10 & 0.10 & 1.00 \\
+Dissection (ComBat within blocks, gaps empty)  & 29.4\% & 3{,}863 & 0.62 & 0.05 & 0.45 \\
+Uncorrected with gaps (input of batch in the model) & 29.4\% & 3{,}863 & 0.87 & 0.12 & 0.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the completed matrix every term is scored and dataset explains no
+more of the scores than trimester does. On the matrix of dissection
+1{,}119 terms have no score in some samples, and for the others
+dataset explains a median of $62\%$ of the variance: each dataset
+scores a term from the subset of its genes that the dataset
+measures, so scores are not comparable between datasets.
+
+\paragraph{Agreement with the over-representation result.}
+The scores from the completed matrix were compared between the
+trimesters with \textit{limma} (design of the article). Of the 678
+GO terms enriched among the 541 DEGs, 624 fall in the scored size
+range; the score is higher in the second trimester for 602 of them,
+and 571 differ at FDR~$< 0.05$. The differences between the
+trimesters agree with those within GSE100051 alone ($r = 0.94$) and
+within GSE9984 alone ($r = 0.80$).
+
+\paragraph{Limits.}
+Of all 4{,}982 terms, 3{,}598 ($72\%$) differ at FDR~$< 0.05$. This
+is the $p$-value inflation of a corrected matrix in an unbalanced
+design (Section~\ref{sec:supp-validation}), so the scores are a
+check of direction and not a list of pathways. The imputed cells are
+estimates; for genes that GSE100051 does not measure they understate
+the difference between the trimesters. Tables:
+\texttt{data/pipeline/gsva/}; script:
+\texttt{scripts/analysis/gsva\_pathway\_scores.R}.
+
 \begin{thebibliography}{99}
 
 \bibitem[Blaschitz et al.(2011)]{Blaschitz2011}

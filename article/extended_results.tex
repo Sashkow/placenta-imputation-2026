@@ -1595,7 +1595,24 @@ with two, but 33 of the 37 three-dataset calls are on genes with
 GSE9984 masked. In the real data GSE9984 measures every gene that
 GSE100051 does not. The holdout contains only 2 calls on the pattern
 that carries 63 of the 95 real calls (only the three Affymetrix
-datasets remain), so it gives no precision for them.
+datasets remain), so it gives no precision for them. Under the
+worst-case mask, where two datasets remain, 840 of the 885 calls of
+dissection are on genes with GSE9984 masked (42 true); with GSE9984
+kept, 20 of 45 are true.
+
+\paragraph{Another reference batch.}
+GSE9984 is the only other dataset with both trimesters, and it
+measures every gene that GSE100051 does not (8~samples, 16{,}924
+genes). Designating it as the ComBat reference, with the same imputed
+matrix, model and test, gives 491~DEGs, 473 of them among the 541
+(log fold-change $r = 0.984$;
+\texttt{routes/reference\_batch\_sensitivity.csv}). Among the
+5{,}770 genes that GSE100051 does not measure it calls 8, all among
+the 95 calls of dissection; the median $|\text{logFC}|$ of those 95
+genes is $0.79$, against $0.39$ with GSE100051 as reference and
+$1.36$ in dissection. A reference with wider coverage reduces the
+shrinkage and does not remove it: the imputed block of the larger
+dataset still enters the batch correction.
 
 \paragraph{Agreement with RNA-seq.}
 No route is clearly better against the RNA-seq study

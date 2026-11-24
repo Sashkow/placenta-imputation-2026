@@ -144,7 +144,9 @@ routes_stages <- list(
                      if (st != 0) return(st)
                      st <- run_r("scripts/validation/routes_bert.R")
                      if (st != 0) return(st)
-                     run_r("scripts/validation/routes_holdout_by_two_group_dataset.R", "--config=config/main.yaml") }),
+                     st <- run_r("scripts/validation/routes_holdout_by_two_group_dataset.R", "--config=config/main.yaml")
+                     if (st != 0) return(st)
+                     run_r("scripts/validation/reference_batch_sensitivity.R", "--config=config/main.yaml") }),
   stage("routes:rnaseq", "routes", "data/pipeline/routes/rnaseq_concordance_ga_matched.csv",
         function() { st <- run_r("scripts/validation/routes_rnaseq_concordance.R", c("--config=config/main.yaml", "--label=main"))
                      if (st != 0) return(st)

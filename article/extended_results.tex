@@ -1726,11 +1726,39 @@ KNN                     & 304 & 1.000 & 236 & 0.996 & 0 \\
 Sample KNN (centered)   & 301 & 0.990 & 235 & 0.992 & 2 \\
 KNN (centered)          & 304 & 1.000 & 239 & 0.967 & 27 \\
 imputePCA               & 288 & 0.941 & 236 & 0.971 & 61 \\
+Local least squares     & 278 & 0.908 & 231 & 0.950 & 84 \\
 Sample KNN              & 297 & 0.977 & 241 & 0.983 & 75 \\
 Gene mean               & 277 & 0.905 & 1{,}834 & 0.024 & 2{,}488 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Local least squares.}
+Bobak et al.\ (2020) found regression-based imputers to preserve
+DEGs best, so local least squares (\texttt{pcaMethods::llsImpute},
+$k = 10$ neighbor genes, on the centered matrix) was run through the
+same pipeline and holdout
+(\texttt{scripts/validation/local\_least\_squares.R}, tables in
+\texttt{data/pipeline/lls/}). On the full cohort it gives 593~DEGs,
+505 of them among the 541, and 84 among the genes GSE100051 does
+not measure. Its block error is not lower than that of
+\textit{softImpute}: RMSE $1.552 \pm 0.022$ ($r = 0.811$) under
+gene--dataset block masking and $2.156 \pm 0.025$ ($r = 0.726$)
+under the worst-case mask, against $1.499$ and $1.596$. Random-cell
+masking was not run, because the method must then fit every gene.
+In the holdout, scored against its own run on the unmasked matrix
+and pooled over three repeats, it recovers $93.9\%$ of 407 true DEGs
+where GSE100051 keeps its block (38 false calls) and $51.2\%$ of 121
+where the block is masked (29 false calls, precision $68\%$). Under
+the worst-case mask the second figure is $22.3\%$ of 193 with 156
+false calls (precision $22\%$). On the genes with GSE100051 masked,
+scored against the 541 list as dissection is, 57 of its 76 calls are
+true when GSE9984 still measures the gene and 6 of 15 when it does
+not; under the worst-case mask 17 of 47 and 17 of 152 (dissection:
+37 of 46, 5 of 45, 20 of 45 and 42 of 840). Local least squares thus
+restores part of the detection power that \textit{softImpute} gives
+up, makes fewer false calls than dissection, and depends in the same
+way on GSE9984 and on the mask.
 
 With the gene mean, the genes a dataset lacks are constant within
 that dataset; the genes measured by all six datasets are then

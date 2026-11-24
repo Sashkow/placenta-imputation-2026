@@ -7576,6 +7576,39 @@
       "Author": "Ulrich Halekoh [aut, cph], Søren Højsgaard [aut, cre, cph]",
       "Repository": "CRAN"
     },
+    "pcaMethods": {
+      "Package": "pcaMethods",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "Priority": null,
+      "Depends": [
+        "Biobase",
+        "methods"
+      ],
+      "Imports": [
+        "BiocGenerics",
+        "Rcpp (>= 0.11.3)",
+        "MASS"
+      ],
+      "LinkingTo": [
+        "Rcpp"
+      ],
+      "Suggests": [
+        "matrixStats",
+        "lattice",
+        "ggplot2"
+      ],
+      "Enhances": [
+        null
+      ],
+      "License": "GPL (>= 3)",
+      "License_is_FOSS": null,
+      "License_restricts_use": null,
+      "OS_type": null,
+      "NeedsCompilation": "yes",
+      "Repository": "BioCsoft",
+      "Type": "source"
+    },
     "permute": {
       "Package": "permute",
       "Version": "0.9-10",

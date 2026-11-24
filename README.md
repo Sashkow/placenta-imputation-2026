@@ -59,6 +59,7 @@ This repository contains the data, scripts, and pre-generated figures for:
     │   ├── routes_holdout_by_two_group_dataset.R ... holdout calls of dissection, split by GSE9984
     │   ├── reference_batch_sensitivity.R    full cohort with GSE9984 as the ComBat reference
     │   ├── imputed_cells_influence.R        how far the imputed cells move the result (other imputers, other seeds)
+    │   ├── local_least_squares.R            local least squares imputation through the pipeline and the block holdout
     │   ├── subsample_reimpute.R             subsampling with imputation repeated in every iteration
     │   └── _holdout_common.R, _lodo_permutation_common.R   shared setup
     ├── analysis/             Supporting analyses
@@ -213,6 +214,7 @@ Rscript scripts/validation/routes_batch_in_limma.R
 Rscript scripts/validation/routes_bert.R
 Rscript scripts/validation/routes_holdout_by_two_group_dataset.R --config=config/main.yaml
 Rscript scripts/validation/reference_batch_sensitivity.R --config=config/main.yaml
+Rscript scripts/validation/local_least_squares.R --config=config/main.yaml
 Rscript scripts/validation/routes_rnaseq_concordance.R --config=config/main.yaml --label=main
 Rscript scripts/validation/routes_rnaseq_concordance.R --config=config/ga_matched_prater.yaml --label=ga_matched
 
@@ -252,6 +254,7 @@ that contain both trimesters, with trimester as covariate.
 | `routes/rnaseq_concordance_{main,ga_matched}.csv` | Agreement of each route with RNA-seq (Prater 2021) | `routes_rnaseq_concordance.R` |
 | `routes/partB_dissection_by_two_group_dataset.csv` | Holdout calls of dissection on genes with GSE100051 masked, split by whether GSE9984 (the other dataset with both trimesters) still measures the gene | `routes_holdout_by_two_group_dataset.R` |
 | `routes/reference_batch_sensitivity.csv`, `reference_batch_GSE9984_difexp.csv` | Full cohort with GSE9984 as the reference batch: DEGs by gene coverage against the article's run | `reference_batch_sensitivity.R` |
+| `lls/lls_full_by_stratum.csv`, `lls_difexp.csv`, `lls_accuracy.csv`, `lls_holdout.csv`, `lls_holdout_by_two_group_dataset.csv`, `lls_holdout_per_gene.csv` | Local least squares imputation (pcaMethods, centered matrix, k = 10): DEGs by gene coverage, accuracy and DEG holdout under the two block masking schemes, and the split by GSE9984 with dissection and softImpute alongside | `local_least_squares.R` |
 | `imputed_influence/imputed_influence.csv` | Per imputer or seed and stratum: agreement of corrected measured cells, log fold changes and DEG calls with the softImpute run | `imputed_cells_influence.R` |
 | `validation/subsample_reimpute.tsv`, `subsample_reimpute_summary.csv` | Retention of the full DEG list with the reused and the re-imputed matrix | `subsample_reimpute.R` |
 | `gsva/gsva_by_matrix.csv`, `gsva_go_bp_trimester.csv`, `gsva_summary.csv` | Per-sample pathway scores (GSVA) on the completed matrix, the dissection matrix and the uncorrected matrix; trimester test of the scores; agreement with the enrichment result | `gsva_pathway_scores.R` |

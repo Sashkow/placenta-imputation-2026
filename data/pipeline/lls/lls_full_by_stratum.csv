@@ -1,0 +1,5 @@
+"stratum","genes","deg_lls","deg_softimpute","shared","jaccard","fdr05_lls","max_abs_logFC_lls"
+"all_datasets",8260,278,304,277,0.908196721311475,3915,3.1988606647475
+"partial_ref_measured",3501,231,237,228,0.95,1646,3.51472053195706
+"ref_not_measured",5770,84,0,0,0,1318,3.0025670449205
+"all",17531,593,541,505,0.802861685214626,6879,3.51472053195706

@@ -50,7 +50,11 @@
 behind the article and its Supplementary Materials, which report
 one table and at most one figure per analysis and cite the
 sections below as E1--E13. Section titles that mention the main
-text refer to the long version of the article.
+text refer to the long version of the article. The article calls
+the block holdout the \emph{masking test}, the routes without
+imputation \emph{approaches} and the reference run the
+\emph{full-data run}; this document and the file names of the
+repository keep the earlier names.
 
 \section*{What this document answers}
 \addcontentsline{toc}{section}{What this document answers}
@@ -713,6 +717,28 @@ by at most $0.052$ at any size
   \textbf{Right:} FDR${}<0.05$ alone.}
 \label{fig:supp-permutation}
 \end{figure}
+
+\subsection*{Leave one dataset out: genes added without GSE9984}
+
+Removing GSE9984 (4 first- and 4 second-trimester samples) lengthens
+the DEG list from 541 to 712: 534 DEGs are kept, 178 are added and 7
+are lost. All 178 added genes are measured by GSE100051, were already
+significant at $\text{FDR} < 0.05$ in the full-data run, and change
+in the same direction there, with $|\text{logFC}|$ between $0.72$ and
+$1.00$ (median $0.90$): they miss only the fold-change cutoff. Fold
+changes are larger without GSE9984 in general (slope of the log fold
+changes without GSE9984 on those of the full-data run: $1.11$ over
+all 17{,}531 genes, $1.13$ over the genes that GSE100051 measures),
+while the number of genes at $\text{FDR} < 0.05$ falls from 7{,}779
+to 7{,}020, so the longer list reflects larger fold changes and not
+more power. The trimester difference within GSE9984 is smaller than
+within GSE100051: for the 178 genes the median second-minus-first
+difference of the batch-corrected measured values, signed in the
+direction of the pooled fold change, is $0.56$ in GSE9984 and $0.94$
+in GSE100051. No gene outside GSE100051 becomes a DEG in this run.
+Script: \texttt{scripts/validation/lodo\_gse9984\_added\_degs.R};
+outputs: \texttt{data/pipeline/validation/lodo\_gse9984\_added\_degs.tsv}
+and \texttt{lodo\_gse9984\_per\_gene.tsv}.
 
 %% -----------------------------------------------------------------
 \section{Concordance with prior single-platform integrative analysis}

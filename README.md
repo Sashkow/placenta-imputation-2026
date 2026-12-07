@@ -6,6 +6,8 @@ This repository contains the data, scripts, and pre-generated figures for:
 >
 > Oleksandr Lykhenko, Yehor Polyakov, Maria Obolenskaya
 
+**Names.** The article calls the block holdout the *masking test*, the routes without imputation *approaches*, the reference run the *full-data run*, and true DEGs that are no longer called *missed*. File names, folders, table columns and the Extended Results keep the earlier names (`holdout`, `routes`, `reference`, `lost`).
+
 ## Repository structure
 
 ```
@@ -47,6 +49,7 @@ This repository contains the data, scripts, and pre-generated figures for:
     │   ├── split_half.R                     split-half replication
     │   ├── label_permutation.R              label-permutation null
     │   ├── leave_one_dataset_out.R          drop each dataset in turn
+    │   ├── lodo_gse9984_added_degs.R        why the DEG list grows without GSE9984
     │   ├── holdout_reference_runs.R         full-data run per imputer (the known answer)
     │   ├── holdout_masked_runs.R            masked runs: imputed values and DE calls
     │   ├── holdout_tables.R                 Supp Tables S1, S2, S5, S6
@@ -157,6 +160,10 @@ Rscript scripts/validation/label_permutation.R --n=200
 
 # Leave-one-dataset-out: drop each dataset in turn and compare with the full DEG list
 Rscript scripts/validation/leave_one_dataset_out.R
+
+# Without GSE9984 the list grows: which genes are added, and why
+# (writes validation/lodo_gse9984_added_degs.tsv and lodo_gse9984_per_gene.tsv)
+Rscript scripts/validation/lodo_gse9984_added_degs.R
 
 # ComBat covariate sweep -- Supplementary Tables S3 and S4
 Rscript scripts/pipeline.R --config=config/covariate_categorical.yaml
@@ -322,6 +329,7 @@ included in either tex file.
 | GO BP terms / KEGG pathways (full 541) | 678 / 44 | replication_report.md |
 | Gained genes in Lykhenko 2021 limma table | 245/265 | replication_report.md |
 | Same direction as Lykhenko 2021 / already FDR-significant there | 89% / 60.8% | replication_report.md |
+| Without GSE9984: DEGs added / lost (all added ones already FDR-significant, \|logFC\| 0.72-1.00) | 178 / 7 | replication_report.md |
 | Holdout block masking: true DEGs lost / non-DEGs gained | 26.6% / 0.13% | replication_report.md |
 | Holdout, GSE100051 hidden: true DEGs lost | 96.8% | replication_report.md |
 | qPCR benchmark genes recovered | 11/17 | replication_report.md; denominator from qpcr_benchmark_genes.csv |

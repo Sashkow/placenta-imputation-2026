@@ -525,6 +525,30 @@ if (file.exists(ca)) {
   add_not_verified("Holdout", "Article number audit", "claims_article.csv missing")
 }
 
+# --- 16. Leave one dataset out: genes added without GSE9984 (Results; Supp S4) ---
+lodo9984_file <- file.path(validation_dir, "lodo_gse9984_added_degs.tsv")
+if (file.exists(lodo9984_file)) {
+  l9 <- read.delim(lodo9984_file); l9 <- setNames(l9$value, l9$metric)
+  add_result("LODO GSE9984", "DEGs added without GSE9984", "178", l9[["n_new"]])
+  add_result("LODO GSE9984", "DEGs lost without GSE9984", "7", l9[["n_lost"]])
+  add_result("LODO GSE9984", "Added DEGs already FDR < 0.05 in the full-data run", "178", l9[["new_fdr_sig_in_full"]])
+  add_result("LODO GSE9984", "Added DEGs with the same direction", "178", l9[["new_same_direction"]])
+  add_result("LODO GSE9984", "Smallest full-run |logFC| of added DEGs", "0.72", l9[["new_abs_logfc_full_min"]], tol = 0.005)
+  add_result("LODO GSE9984", "Largest full-run |logFC| of added DEGs", "1.00", l9[["new_abs_logfc_full_max"]], tol = 0.005)
+  add_result("LODO GSE9984", "Slope of logFC without GSE9984 on full-run logFC", "1.11", l9[["slope_without_on_full_all_genes"]], tol = 0.005)
+  add_result("LODO GSE9984", "Median within-GSE9984 fold change of added DEGs", "0.56", l9[["new_median_within_logfc_GSE9984"]], tol = 0.005)
+  add_result("LODO GSE9984", "Median within-GSE100051 fold change of added DEGs", "0.94", l9[["new_median_within_logfc_GSE100051"]], tol = 0.005)
+}
+
+# --- 17. Subsamples against the two-dataset run (Supp S4, Figure S3 red curve) ---
+t1b_file <- file.path(validation_dir, "test1b_vs_balanced.tsv")
+if (file.exists(t1b_file)) {
+  t1b <- read.delim(t1b_file); t1b <- t1b[t1b[[ncol(t1b)]] == "ok", ]
+  med <- tapply(t1b$overlap_vs_balanced, t1b$N_1st, median)
+  add_result("Supp S4", "Retention of the 484 two-dataset DEGs at N = 10", "0.93", med[["10"]], tol = 0.005)
+  add_result("Supp S4", "Retention of the 484 two-dataset DEGs at N = 100", "0.97", med[["100"]], tol = 0.005)
+}
+
 # --- Build report ---
 
 n_match <- sum(results$status == "MATCH")

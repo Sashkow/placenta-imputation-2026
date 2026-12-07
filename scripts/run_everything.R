@@ -117,7 +117,10 @@ validation_stages <- list(
         function() run_r("scripts/validation/label_permutation.R", "--n=200")),
   ## leave-one-dataset-out
   stage("validation:lodo", "validation", "data/pipeline/validation/lodo_summary.tsv",
-        function() run_r("scripts/validation/leave_one_dataset_out.R"))
+        function() run_r("scripts/validation/leave_one_dataset_out.R")),
+  ## why the DEG list grows without GSE9984
+  stage("validation:lodo_gse9984", "validation", "data/pipeline/validation/lodo_gse9984_added_degs.tsv",
+        function() run_r("scripts/validation/lodo_gse9984_added_degs.R"))
 )
 ## Holdout validation (Supp S1 + S5, main-text holdout table): one set of
 ## masks feeds both the imputation-accuracy and the DE-call readouts.

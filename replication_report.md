@@ -1,6 +1,6 @@
 # Replication Report: Companion Repository vs Article Claims
 
-**Generated:** 2026-11-23
+**Generated:** 2026-12-07
 **R version:** R version 4.5.0 (2025-04-11)
 **Platform:** x86_64-pc-linux-gnu
 
@@ -10,8 +10,8 @@
 
 ## Summary
 
-- **Total claims verified:** 126
-- **Matches:** 126
+- **Total claims verified:** 137
+- **Matches:** 137
 - **Mismatches:** 0
 - **Not verified:** 0
 
@@ -145,6 +145,17 @@
 | Holdout | Imputed cells at weight 0: FDR-only genes | 7779 | 7779 | exact | MATCH |
 | Holdout | Plain ComBat full-run DEGs | 508 | 508 | exact | MATCH |
 | Holdout | Article number audit (verify_holdout_claims.R): claims needing attention | 0 | 0 | exact | MATCH |
+| LODO GSE9984 | DEGs added without GSE9984 | 178 | 178 | exact | MATCH |
+| LODO GSE9984 | DEGs lost without GSE9984 | 7 | 7 | exact | MATCH |
+| LODO GSE9984 | Added DEGs already FDR < 0.05 in the full-data run | 178 | 178 | exact | MATCH |
+| LODO GSE9984 | Added DEGs with the same direction | 178 | 178 | exact | MATCH |
+| LODO GSE9984 | Smallest full-run |logFC| of added DEGs | 0.72 | 0.718311703969959 | 0.005 | MATCH |
+| LODO GSE9984 | Largest full-run |logFC| of added DEGs | 1.00 | 0.997667929510377 | 0.005 | MATCH |
+| LODO GSE9984 | Slope of logFC without GSE9984 on full-run logFC | 1.11 | 1.11247607864971 | 0.005 | MATCH |
+| LODO GSE9984 | Median within-GSE9984 fold change of added DEGs | 0.56 | 0.558490411423806 | 0.005 | MATCH |
+| LODO GSE9984 | Median within-GSE100051 fold change of added DEGs | 0.94 | 0.938250617897912 | 0.005 | MATCH |
+| Supp S4 | Retention of the 484 two-dataset DEGs at N = 10 | 0.93 | 0.931818181818182 | 0.005 | MATCH |
+| Supp S4 | Retention of the 484 two-dataset DEGs at N = 100 | 0.97 | 0.967975206611571 | 0.005 | MATCH |
 
 ## Reproduction Outcome
 

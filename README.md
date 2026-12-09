@@ -4,7 +4,7 @@ This repository contains the data, scripts, and pre-generated figures for:
 
 > **Filling the gaps: matrix completion imputation for broader gene coverage when merging microarray gene expression datasets**
 >
-> Oleksandr Lykhenko, Yehor Polyakov, Maria Obolenskaya
+> Oleksandr Lykhenko, Yehor Poliakov, Maria Obolenskaya
 
 **Names.** The article calls the block holdout the *masking test*, the routes without imputation *approaches*, the reference run the *full-data run*, and true DEGs that are no longer called *missed*. File names, folders, table columns and the Extended Results keep the earlier names (`holdout`, `routes`, `reference`, `lost`).
 

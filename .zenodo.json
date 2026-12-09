@@ -1,0 +1,13 @@
+{
+  "title": "placenta-imputation-2026: pipeline code, configurations and pre-computed outputs for \"Filling the gaps: matrix completion imputation for broader gene coverage when merging microarray gene expression datasets\"",
+  "upload_type": "software",
+  "description": "Pipeline source code, configurations, pre-computed outputs and extended results for the article \"Filling the gaps: matrix completion imputation for broader gene coverage when merging microarray gene expression datasets\". The pipeline merges six placental microarray datasets on all measured genes, imputes missing values (softImpute), removes batch differences (reference-batch ComBat) and tests trimester differences (limma) on measured values only.",
+  "creators": [
+    {"name": "Lykhenko, Oleksandr", "affiliation": "Institute of Molecular Biology and Genetics, National Academy of Sciences of Ukraine", "orcid": "0000-0003-0109-7775"},
+    {"name": "Poliakov, Yehor", "affiliation": "Institute of Molecular Biology and Genetics, National Academy of Sciences of Ukraine", "orcid": "0009-0004-7322-247X"},
+    {"name": "Obolenskaya, Maria", "affiliation": "Institute of Molecular Biology and Genetics, National Academy of Sciences of Ukraine", "orcid": "0000-0002-6272-1634"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["microarray integration", "matrix completion", "softImpute", "ComBat", "limma", "placenta", "differential expression"]
+}
